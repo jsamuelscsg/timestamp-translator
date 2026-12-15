@@ -1,0 +1,16 @@
+{
+  "name": "timestamp-translator",
+  "version": "0.2.0",
+  "description": "Shows each person's local time (US Eastern by default) in parentheses before every UTC timestamp, for CompactConnect logs, alarms, records and tickets.",
+  "author": {
+    "name": "Joe"
+  },
+  "license": "MIT",
+  "keywords": [
+    "timezone",
+    "utc",
+    "local-time",
+    "compactconnect",
+    "cloudwatch"
+  ]
+}

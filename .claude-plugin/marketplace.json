@@ -1,0 +1,13 @@
+{
+  "name": "joe-plugins",
+  "owner": {
+    "name": "Joe"
+  },
+  "plugins": [
+    {
+      "name": "timestamp-translator",
+      "source": "./plugins/timestamp-translator",
+      "description": "Shows your local time (US Eastern by default) in parentheses before every UTC timestamp."
+    }
+  ]
+}

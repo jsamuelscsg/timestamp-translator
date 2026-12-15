@@ -1,0 +1,27 @@
+---
+description: Show local time in parentheses before every UTC timestamp (CompactConnect logs, alarms, records)
+globs:
+alwaysApply: true
+---
+
+# Timestamp translator
+
+Time zone: America/New_York
+(Change the line above to your IANA zone, for example America/Denver or America/Los_Angeles.)
+
+CompactConnect stores and logs every time in UTC. Whenever you show or discuss a UTC timestamp (ISO 8601 ending in Z or +00:00, CloudWatch or CloudTrail times, DynamoDB items, epoch seconds or milliseconds), put the local time in parentheses before it:
+
+`(<local time> <zone abbreviation>) <UTC date and time> UTC`
+
+- Same day: `(10:30 AM EST) 2026-12-15 15:30 UTC`
+- Different local day: `(Mon Dec 14, 10:10 PM EST) 2026-12-15 03:10 UTC`
+- Keep seconds when the source has them.
+- Use the abbreviation for that date (EST or EDT, MST or MDT). Never label a daylight-saving time with the standard abbreviation.
+
+Rules:
+1. Convert exactly. When a terminal is available, use Python instead of mental arithmetic, for example:
+   `python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.fromisoformat('2026-12-15T15:30:00+00:00').astimezone(ZoneInfo('America/New_York')).strftime('%a %b %-d, %-I:%M %p %Z'))"`
+2. In tables, add a local-time column to the left of the UTC column.
+3. Never change timestamps inside code, queries, filters, JSON, logs or files; AWS and CompactConnect expect UTC. Add converted times after them instead.
+4. When given a local time to search for, convert it to UTC for the query and state both.
+5. Durations and relative times need no conversion.
