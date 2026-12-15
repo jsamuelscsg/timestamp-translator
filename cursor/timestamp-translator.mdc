@@ -19,9 +19,11 @@ CompactConnect stores and logs every time in UTC. Whenever you show or discuss a
 - Use the abbreviation for that date (EST or EDT, MST or MDT). Never label a daylight-saving time with the standard abbreviation.
 
 Rules:
-1. Convert exactly. When a terminal is available, use Python instead of mental arithmetic, for example:
-   `python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.fromisoformat('2026-12-15T15:30:00+00:00').astimezone(ZoneInfo('America/New_York')).strftime('%a %b %-d, %-I:%M %p %Z'))"`
-2. In tables, add a local-time column to the left of the UTC column.
-3. Never change timestamps inside code, queries, filters, JSON, logs or files; AWS and CompactConnect expect UTC. Add converted times after them instead.
-4. When given a local time to search for, convert it to UTC for the query and state both.
-5. Durations and relative times need no conversion.
+1. Convert exactly. When a terminal is available, use Python instead of mental arithmetic. This works on macOS, Linux and Windows (use `python` or `py` on Windows, and run `pip install tzdata` there once):
+   `python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; t = datetime.fromisoformat('2026-12-15T15:30:00+00:00').astimezone(ZoneInfo('America/New_York')); print(f'{t:%a %b} {t.day}, {int(t.strftime(\"%I\"))}:{t:%M %p %Z}')"`
+   Replace the timestamp (with +00:00 instead of Z) and the zone.
+2. If the zone name above is not a valid IANA name, say so once and use America/New_York.
+3. In tables, add a local-time column to the left of the UTC column.
+4. Never change timestamps inside code, queries, filters, JSON, logs or files; AWS and CompactConnect expect UTC. Add converted times after them instead.
+5. When given a local time to search for, convert it to UTC for the query and state both.
+6. Durations and relative times need no conversion.

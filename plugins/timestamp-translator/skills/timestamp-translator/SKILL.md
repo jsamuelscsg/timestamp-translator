@@ -22,7 +22,7 @@ Use, in order: a zone the user names in the conversation; the `TIMESTAMP_TZ` env
 ## Rules
 
 1. Convert with the script whenever a shell is available, instead of doing the arithmetic in your head:
-   `python3 ${CLAUDE_PLUGIN_ROOT}/skills/timestamp-translator/scripts/tz_convert.py <timestamp> [<timestamp> ...]`
+   `python3 "${CLAUDE_SKILL_DIR}/scripts/tz_convert.py" <timestamp> [<timestamp> ...]`
    Add `--tz <IANA zone>` for a zone the user named. It accepts ISO 8601, `YYYY-MM-DD HH:MM[:SS]`, CloudWatch `DD/Mon/YYYY:HH:MM:SS +0000`, epoch seconds and milliseconds, and `now`. Pass several at once, or `-` to read one per line from stdin.
 2. Without a shell, convert manually using the zone's offset for that date, and carry the day when it crosses midnight.
 3. Apply it to every UTC time in prose, tables and summaries. In a table, add a local-time column to the left of the UTC column instead of repeating parentheses in each cell.

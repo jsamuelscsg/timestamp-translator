@@ -28,4 +28,6 @@ Cursor doesn't run Claude plugins. Use the rule file in `cursor/` at the root of
 
 ## Requirements
 
-Python 3.9 or later for the script and hook. No other dependencies.
+Python 3.9 or later for the script and hook, on macOS, Linux or Windows. On Windows, also run `pip install tzdata` once. A misspelled time zone falls back to US Eastern with a note instead of an error.
+
+Run the tests with `python3 -m unittest discover tests` from this folder.
